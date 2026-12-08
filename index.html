@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Air Instruments</title>
+    <script type="module" crossorigin src="/air-instruments-live/assets/index-6aT-zexk.js"></script>
+    <link rel="stylesheet" crossorigin href="/air-instruments-live/assets/index-B3-gXTcT.css">
+  </head>
+  <body>
+    <video id="camera" muted playsinline aria-hidden="true"></video>
+    <canvas id="view" aria-label="Air Instruments camera view" hidden></canvas>
+    <header id="hud" class="hud" aria-label="Play controls" hidden>
+      <div
+        id="instrument-controls"
+        class="hud-instruments"
+        role="group"
+        aria-label="Instruments"
+      ></div>
+      <div class="hud-settings" role="group" aria-label="Settings">
+        <button
+          type="button"
+          data-command="m"
+          aria-pressed="false"
+          aria-keyshortcuts="M"
+        >
+          Mute
+        </button>
+        <button
+          type="button"
+          data-command="s"
+          aria-pressed="false"
+          aria-keyshortcuts="S"
+        >
+          Pentatonic
+        </button>
+        <button type="button" data-command="c" aria-keyshortcuts="C">
+          Clear strings
+        </button>
+        <button
+          type="button"
+          data-command="h"
+          aria-expanded="false"
+          aria-controls="help"
+          aria-keyshortcuts="H"
+        >
+          Help
+        </button>
+        <button
+          type="button"
+          data-command="f"
+          aria-pressed="false"
+          aria-keyshortcuts="F"
+        >
+          Fullscreen
+        </button>
+      </div>
+      <div
+        id="drawing-controls"
+        class="hud-settings hud-drawing"
+        role="group"
+        aria-label="Drawing controls"
+        hidden
+      >
+        <button type="button" data-command="floating" aria-pressed="true">
+          Floating
+        </button>
+        <button type="button" data-command="surface" aria-pressed="false">
+          Surface
+        </button>
+        <button type="button" data-command="place-surface" hidden>
+          Place surface
+        </button>
+        <button type="button" data-command="u" aria-keyshortcuts="U" disabled>
+          Undo
+        </button>
+        <button type="button" data-command="c" aria-keyshortcuts="C" disabled>
+          Clear
+        </button>
+        <p id="drawing-status" role="status"></p>
+      </div>
+      <div
+        id="mode-controls"
+        class="hud-settings hud-drawing"
+        role="group"
+        aria-label="Mode controls"
+        hidden
+      >
+        <div id="mode-buttons" class="hud-settings"></div>
+        <p id="mode-status" role="status"></p>
+      </div>
+    </header>
+    <output id="debug" hidden></output>
+    <div id="toast" role="status"></div>
+    <aside id="help" aria-labelledby="help-title" hidden>
+      <div class="help-heading">
+        <h1 id="help-title">How to play</h1>
+        <button id="close-help" type="button">Close</button>
+      </div>
+      <dl>
+        <dt>1 · Strings</dt>
+        <dd>
+          Pinch with both hands and release one hand to make a string. Pinch an
+          endpoint to move it. Swipe open fingers across a string to pluck it.
+        </dd>
+        <dt>2 · Theremin</dt>
+        <dd>
+          Move your right hand sideways for pitch. Raise your left hand for
+          volume.
+        </dd>
+        <dt>3 · Air Drums</dt>
+        <dd>Strike a pad downward with your index fingertip.</dd>
+        <dt>4 · Draw</dt>
+        <dd>
+          Pinch your thumb and index finger and move your hand to draw. Release
+          to lift the brush. In Surface, select Place surface and click its four
+          corners clockwise, starting at the top left. Keep the webcam still so
+          the drawing lines up with your surroundings.
+        </dd>
+        <dt>Keyboard</dt>
+        <dd>
+          Use 1 to 4 to switch modes. M mutes. S toggles pentatonic pitch. C
+          clears strings or the current drawing. U undoes a stroke in Draw. F
+          toggles fullscreen. H opens or closes help. Esc closes help or cancels
+          surface placement.
+        </dd>
+        <dt>More modes</dt>
+        <dd>
+          Select a mode in the top bar. Its controls and gestures appear
+          underneath.
+        </dd>
+      </dl>
+    </aside>
+    <main class="screen" id="screen">
+      <h1 id="screen-title" hidden></h1>
+      <p id="screen-guidance" hidden></p>
+      <button id="start" type="button">Start</button>
+    </main>
+  </body>
+</html>
